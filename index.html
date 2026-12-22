@@ -43,6 +43,34 @@
     font-family:'Inter', sans-serif;
     -webkit-font-smoothing:antialiased;
   }
+  /* Tablet: stack two-column layouts */
+@media (max-width: 1023px){
+  #top > div:first-child,
+  #about > div,
+  #work article{ grid-template-columns:1fr; }
+  #work article > div{ order:0; }  /* text first, preview below */
+}
+
+/* Mobile */
+@media (max-width: 767px){
+  section#top{ padding-top:116px; padding-bottom:56px; }
+  section#about, section#work{ padding-top:64px; padding-bottom:64px; }
+  #top h1{ font-size:clamp(32px, 10vw, 48px); }
+  #top h1 br{ display:none; }
+  #work article{ padding:24px; gap:24px; }
+}
+
+/* Small phones */
+@media (max-width: 400px){
+  section#top, section#about, section#work{ padding-left:16px; padding-right:16px; }
+  #top a[href="#work"], #top a[href="#contact"]{ width:100%; text-align:center; }
+  #about .grid-cols-2{ grid-template-columns:1fr; }
+  .design-orbit{ min-height:320px; }
+  .design-orbit::before{ width:180px; height:180px; }
+  .design-orbit::after{ width:240px; height:240px; }
+  .orbit-core{ width:88px; height:88px; }
+  .orbit-node{ width:58px; height:58px; }
+}
   h1,h2,h3,.display{font-family:'Space Grotesk', sans-serif;}
   .mono{font-family:'IBM Plex Mono', monospace;}
   section{scroll-margin-top:76px;}
